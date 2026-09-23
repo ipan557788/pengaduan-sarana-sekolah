@@ -1,62 +1,83 @@
 # Pengaduan Sarana Sekolah
 
-Aplikasi web untuk pengaduan sarana dan prasarana sekolah, dibangun menggunakan **Flutter Web** dengan backend **Firebase**.
+Aplikasi pengaduan sarana & prasarana sekolah berbasis **Flutter** (Android + Web) dengan backend **Firebase**.
 
-## 🌐 Demo
-
-Aplikasi dapat diakses secara langsung di:
-**[pengaduan.free.nf](https://pengaduan.free.nf)**
-
-## 📋 Tentang Aplikasi
-
-Aplikasi ini memungkinkan pengguna (siswa/guru/staf) untuk melaporkan kerusakan atau masalah pada sarana dan prasarana sekolah secara online, sehingga pihak sekolah dapat menindaklanjuti pengaduan dengan lebih cepat dan terorganisir.
-
-## 🛠️ Teknologi yang Digunakan
-
-- **Flutter** — framework untuk membangun aplikasi web
-- **Firebase** — autentikasi dan penyimpanan data (Firestore)
-- **InfinityFree** — hosting untuk deployment web
-
-## 📁 Struktur Project
-
-Repository ini berisi hasil build web (folder `build/web` dari Flutter) yang siap di-deploy ke hosting statis:
-
-```
-├── assets/          # Aset gambar dan font aplikasi
-├── canvaskit/        # Engine rendering Flutter untuk web
-├── icons/             # Ikon aplikasi (PWA)
-├── index.html         # Halaman utama aplikasi
-├── main.dart.js        # Kode aplikasi hasil kompilasi
-├── flutter.js
-├── flutter_bootstrap.js
-├── flutter_service_worker.js
-├── manifest.json       # Konfigurasi PWA
-└── version.json
-```
-
-## 🚀 Cara Menjalankan Secara Lokal
-
-1. Clone repository ini
-2. Jalankan server statis sederhana di dalam folder ini, misalnya:
-   ```bash
-   python -m http.server 8000
-   ```
-3. Buka `http://localhost:8000` di browser
-
-## 📦 Build dari Source Code
-
-Jika ingin membangun ulang aplikasi dari source code Flutter:
-
-```bash
-flutter pub get
-flutter build web --release
-```
-
-Hasil build akan tersedia di folder `build/web`.
-
-## 👤 Author
-
-Dibuat oleh **Ipan**
+**Author:** Ipan  
+**Demo Web:** https://pengaduan.free.nf
 
 ---
-*Project ini dibuat untuk keperluan tugas sekolah.*
+
+## Tentang Aplikasi
+
+Aplikasi ini memungkinkan siswa menyampaikan pengaduan terkait sarana sekolah secara online.  
+Admin dan Owner dapat memproses pengaduan, mengubah status, memberi feedback, serta mencetak laporan.
+
+Aplikasi digabung dalam **satu project / satu APK** dengan sistem **multi-role**.
+
+---
+
+## Role Pengguna
+
+| Role | Hak Akses |
+|------|-----------|
+| **Siswa** | Daftar, login, kirim pengaduan + foto, lihat histori, terima notifikasi |
+| **Admin** | Login, dashboard, filter data, ubah status, feedback, foto bukti, cetak PDF |
+| **Owner** | Semua fitur admin + lihat rating aplikasi (akses penuh) |
+
+---
+
+## Fitur Utama
+
+### Landing Page
+- Header + logo + video background
+- Grafik pengaduan per kategori
+- Daftar pengaduan (read-only)
+- Rating aplikasi (bintang)
+- Drawer, help, footer
+
+### Siswa
+- Register (NIS, nama, kelas, password)
+- Login
+- Form pengaduan (kategori, lokasi, keterangan, foto)
+- Histori pengaduan
+- Notifikasi status (+ suara)
+
+### Admin / Owner
+- Dashboard + ringkasan status
+- Pie chart & bar chart (bisa diklik untuk filter)
+- Ubah status (Menunggu / Proses / Selesai)
+- Feedback + upload foto bukti
+- Cetak laporan PDF
+- Badge notifikasi pengaduan baru
+
+---
+
+## Teknologi
+
+- **Flutter / Dart** — UI Android & Web
+- **Firebase Authentication** — login & register
+- **Cloud Firestore** — database real-time
+- **flutter_local_notifications** — notifikasi + suara
+- **fl_chart** — grafik
+- **pdf + printing** — cetak laporan
+- **InfinityFree** — hosting web
+
+---
+
+## Struktur Folder (Source)
+lib/
+├── main.dart
+├── screens/
+│   ├── landing_screen.dart
+│   ├── splash_screen.dart
+│   ├── siswa/          # login, register, form, histori
+│   ├── admin/          # login, dashboard, detail
+│   └── owner/          # login, dashboard
+├── services/
+│   ├── auth_service.dart
+│   ├── firestore_service.dart
+│   ├── notification_service.dart
+│   ├── realtime_notifier.dart
+│   └── pdf_service.dart
+├── widgets/
+└── utils/
